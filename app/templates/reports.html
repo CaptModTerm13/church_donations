@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Reports</h4>
+<div class="row g-3">
+  <div class="col-12 col-lg-4">
+    <div class="card">
+      <div class="card-header">Summary</div>
+      <div class="card-body">
+        <p>Total Offered: <strong>{{ '%.2f'|format(total_offered) }}</strong></p>
+        <p>Total Received: <strong>{{ '%.2f'|format(total_received) }}</strong></p>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-4">
+    <div class="card h-100">
+      <div class="card-header">Day Total</div>
+      <div class="card-body">
+        <form class="row row-cols-lg-auto g-2 align-items-center" method="get">
+          <div class="col-12">
+            <input type="date" class="form-control" name="date" value="{{ day or '' }}">
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary" type="submit">Fetch</button>
+          </div>
+        </form>
+        {% if day_total is not none %}
+          <p class="mt-3 mb-0">Total on {{ day }}: <strong>{{ '%.2f'|format(day_total) }}</strong></p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-4">
+    <div class="card h-100">
+      <div class="card-header">Per Person</div>
+      <div class="card-body">
+        <form class="row row-cols-lg-auto g-2 align-items-center" method="get">
+          <div class="col-12">
+            <input type="text" class="form-control" name="name" placeholder="Name" value="{{ per_person_name or '' }}">
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+        {% if per_person_total is not none %}
+          <p class="mt-3 mb-0">Total for {{ per_person_name }}: <strong>{{ '%.2f'|format(per_person_total) }}</strong></p>
+          <div class="table-responsive mt-2" style="max-height:200px; overflow:auto;">
+            <table class="table table-sm table-striped">
+              <thead><tr><th>Date</th><th>Total</th></tr></thead>
+              <tbody>
+                {% for d in person_donations %}
+                <tr><td>{{ d.date_of_payment }}</td><td>{{ '%.2f'|format(d.total_amount) }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
